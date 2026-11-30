@@ -8,7 +8,7 @@
 
 **Stream and control your Minecraft game from your phone or browser**
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.19%20%7C%201.21.11%20%7C%2026.1%20%7C%2026.2-green.svg)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.19%20%7C%201.21.11%20%7C%2026.1%20%7C%2026.2%20%7C%2026.3-green.svg)](https://www.minecraft.net/)
 [![Mod release](https://img.shields.io/badge/Mod-1.4.3-blue.svg)](https://github.com/use-ai-for-mc/monkeycraft/releases/tag/v1.4.3)
 [![Fabric](https://img.shields.io/badge/Fabric-client--side-orange.svg)](https://fabricmc.net/)
 [![License](https://img.shields.io/badge/License-CC0--1.0-purple.svg)](LICENSE)
@@ -17,12 +17,13 @@
 
 ---
 
-**[MonkeyCraft Mod 1.4.3 is available](https://github.com/use-ai-for-mc/monkeycraft/releases/tag/v1.4.3)** for Minecraft **26.2, 26.1, 1.21.11, and 1.19**. Each installer is approximately **27 MB** and includes the Flutter web client and optional built-in Tailscale for Windows x64 and Apple Silicon Macs. This release updates the Mod; the App Store client remains iOS 1.4.1.
+**[MonkeyCraft Mod 1.4.3 is available](https://github.com/use-ai-for-mc/monkeycraft/releases/tag/v1.4.3)** for Minecraft **26.2, 26.1, 1.21.11, and 1.19**. Each installer is approximately **27 MB** and includes the Flutter web client and optional built-in Tailscale for Windows x64 and Apple Silicon Macs. This release updates the Mod; the App Store client remains iOS 1.4.1. The current `master` branch also supports building Minecraft **26.3** from source.
 
 ## Supported Versions
 
-| Minecraft | Java | Fabric Loader | Mod 1.4.3 download |
-|-----------|------|---------------|--------------------|
+| Minecraft | Java | Fabric Loader | Availability |
+|-----------|------|---------------|--------------|
+| 26.3 | 25+ | 0.20.1+ | Build from `mods/26.3` |
 | 26.2 | 25+ | 0.19.3+ | [26.2 JAR](https://github.com/use-ai-for-mc/monkeycraft/releases/download/v1.4.3/monkeycraft-1.4.3-26.2.jar) |
 | 26.1 | 25+ | 0.18.4+ | [26.1 JAR](https://github.com/use-ai-for-mc/monkeycraft/releases/download/v1.4.3/monkeycraft-1.4.3-26.1.jar) |
 | 1.21.11 | 21+ | 0.18.4+ | [1.21.11 JAR](https://github.com/use-ai-for-mc/monkeycraft/releases/download/v1.4.3/monkeycraft-1.4.3-1.21.11.jar) |
@@ -138,7 +139,7 @@ Connect from your phone while Minecraft is still at the title screen:
 
 ### 1️⃣ Install the Mod
 
-Install the MonkeyCraft mod on your **Fabric** Minecraft client (1.19, 1.21.11, 26.1, or 26.2).
+Install the MonkeyCraft mod on your **Fabric** Minecraft client (1.19, 1.21.11, 26.1, 26.2, or 26.3).
 
 ### 2️⃣ Start the Server
 
@@ -229,6 +230,7 @@ Run each command from the repository root. Install the target JDK, Flutter and t
   bash tool/build_web_release.sh / build/web)
 
 (cd native/tailscale-helper && ./scripts/build-all.sh)
+(cd mods/26.3 && ./gradlew build)
 (cd mods/26.2 && ./gradlew build)
 
 # Other Mod targets: Java 25, 21, and 17 bytecode respectively
