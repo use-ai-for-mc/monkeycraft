@@ -8,6 +8,7 @@ This is a **Fabric Minecraft Mod** project (Monkeycraft) that enables remote con
 ```
 monkeycraft/
 ├── mods/                         # One mod tree per Minecraft target
+│   ├── 26.3/                     # Minecraft 26.3, Java 25
 │   ├── 26.2/                     # Minecraft 26.2, Java 25
 │   ├── 26.1/                     # Minecraft 26.1, Java 25
 │   ├── 1.21.11/                  # Minecraft 1.21.11, Java 21
@@ -77,6 +78,7 @@ Companion mobile app for remote Minecraft control.
 Each mod is its own Gradle project — `cd` into the target first.
 
 ```bash
+cd mods/26.3     && ./gradlew build           # MC 26.3   (Java 25)
 cd mods/26.2     && ./gradlew build           # MC 26.2   (Java 25)
 cd mods/26.1     && ./gradlew build           # MC 26.1   (Java 25)
 cd mods/1.21.11  && ./gradlew build           # MC 1.21.11 (Java 21)
