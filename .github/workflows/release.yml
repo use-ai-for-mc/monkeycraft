@@ -43,43 +43,6 @@ jobs:
             native/tailscale-helper/dist/
             native/tailscale-helper/LICENSE.tailscale
 
-  build-26-3:
-    name: Build mod (Minecraft 26.3)
-    needs: resources
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: mods/26.3
-    steps:
-      - name: checkout repository
-        uses: actions/checkout@v6
-      - name: download browser bundle
-        uses: actions/download-artifact@v7
-        with:
-          name: web-dist
-          path: flutter/monkeycraft/build/web
-      - name: download embedded helpers
-        uses: actions/download-artifact@v7
-        with:
-          name: tailscale-helper-dist
-          path: native/tailscale-helper
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v6
-      - name: setup jdk
-        uses: actions/setup-java@v5
-        with:
-          java-version: '25'
-          distribution: 'microsoft'
-      - name: make gradle wrapper executable
-        run: chmod +x ./gradlew
-      - name: build
-        run: ./gradlew build
-      - name: capture build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: Artifacts-26.3
-          path: mods/26.3/build/libs/
-
   build-26-2:
     name: Build mod (Minecraft 26.2)
     needs: resources
@@ -229,16 +192,11 @@ jobs:
           path: mods/1.19/build/libs/
 
   release:
-    needs: [build-26-3, build-26-2, build-26-1, build-1-21-11, build-1-19]
+    needs: [build-26-2, build-26-1, build-1-21-11, build-1-19]
     runs-on: ubuntu-24.04
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
-      - name: download 26.3 artifacts
-        uses: actions/download-artifact@v7
-        with:
-          name: Artifacts-26.3
-          path: release-artifacts/26.3
       - name: download 26.2 artifacts
         uses: actions/download-artifact@v7
         with:
@@ -263,7 +221,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            release-artifacts/26.3/*.jar
             release-artifacts/26.2/*.jar
             release-artifacts/26.1/*.jar
             release-artifacts/1.21.11/*.jar

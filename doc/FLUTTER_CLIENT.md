@@ -6,9 +6,9 @@ The Monkeycraft Flutter client (`flutter/monkeycraft/`) connects to the Minecraf
 
 Authenticated `INFO` packets use `{ "type": "INFO", "title": "openaudiomc", "data": { "active": true, "connected": false } }`. Native OpenAudioMc sends `active` before loading a session and releases it after page teardown, including failed initial loads or refreshes. `connected` describes the detected page state; neither field guarantees audible output. Stream/chat transport recovery reports current state again. Explicit stream exit releases audio before closing the transport.
 
-All five Mod versions relay INFO through the existing `MonkeycraftApi.INFO_PACKET` on the Minecraft thread, checking that the sender is still the authenticated session. Inputs require a nonempty string title of at most 64 characters, object data, and a message of at most 8192 characters. This extends the existing message/API rather than adding a capability. Older receivers can ignore it, so automatic desktop audio handoff requires the matching receiver and provider update.
+All four Mod versions relay INFO through the existing `MonkeycraftApi.INFO_PACKET` on the Minecraft thread, checking that the sender is still the authenticated session. Inputs require a nonempty string title of at most 64 characters, object data, and a message of at most 8192 characters. This extends the existing message/API rather than adding a capability. Older receivers can ignore it, so automatic desktop audio handoff requires the matching receiver and provider update.
 
-ImagineMoreFun 26.2/26.3 suppresses desktop session creation/retry while native `active` is true, preserving prior connection intent and volume. An explicit false releases it; a socket loss does not. External browser audio does not claim ownership. See [audio lifecycle and acceptance limits](AudioPlayer.md).
+ImagineMoreFun 26.2 suppresses desktop session creation/retry while native `active` is true, preserving prior connection intent and volume. An explicit false releases it; a socket loss does not. External browser audio does not claim ownership. See [audio lifecycle and acceptance limits](AudioPlayer.md).
 
 ## Directory Structure
 
@@ -145,7 +145,7 @@ Central communication hub between Flutter app and Minecraft mod.
 | Server→Client | `CHAT_MESSAGE` | Incoming chat |
 | Server→Client | `CHAT_DENIED` | Outgoing chat blocked |
 | Server→Client | `PLAYER_COUNT` | Online player count only (`count`) |
-| Server→Client | `PLAYER_LIST` | Online player account names in tab-list order (`count` + `players[]`); 26.3/26.2/26.1/1.21.11 honor server `tabListOrder` (staff on top), 1.19 is alphabetical |
+| Server→Client | `PLAYER_LIST` | Online player account names in tab-list order (`count` + `players[]`); 26.2/26.1/1.21.11 honor server `tabListOrder` (staff on top), 1.19 is alphabetical |
 | Server→Client | `SERVER_STATUS` | Server state broadcast |
 | Server→Client | `HEARTBEAT` | Server heartbeat |
 | Client→Server | `HEARTBEAT_ACK` | Heartbeat acknowledgment |
